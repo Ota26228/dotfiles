@@ -1,0 +1,68 @@
+@theme "/dev/null"
+
+* {
+    bg:         #1e1e1ef2;
+    bg-alt:     #2e2e2e;
+    fg:         #cfcfcf;
+    fg-dim:     #8a8a8a;
+    accent:     #cfcfcf;
+
+    background-color: transparent;
+    text-color:       @fg;
+    font:             "Iosevka Nerd Font Mono 12";
+}
+
+window {
+    background-color: @bg;
+    border:           1px;
+    border-color:     #3a3a3a;
+    border-radius:    12px;
+    width:            56%;
+    padding:          16px;
+    location:         center;
+}
+
+mainbox {
+    children: [ "inputbar", "listview" ];
+    spacing:  12px;
+}
+
+inputbar {
+    children:         [ "prompt", "entry" ];
+    padding:          8px;
+    border-radius:    8px;
+    background-color: @bg-alt;
+}
+
+prompt {
+    padding:    0 8px 0 0;
+    text-color: @fg-dim;
+}
+
+entry {
+    placeholder:       "検索...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    lines:     16;
+    columns:   1;
+    scrollbar: false;
+    spacing:   2px;
+    dynamic:   true;
+}
+
+element {
+    padding:       6px 10px;
+    border-radius: 6px;
+}
+
+element normal.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element selected.normal {
+    background-color: @bg-alt;
+    text-color:       @accent;
+}

@@ -1,10 +1,12 @@
-@define-color hacker-green-bright #39ff14;
-@define-color hacker-green-normal #00ff66;
-@define-color hacker-green-dim    #00aa44;
-@define-color hacker-green-dark   #00441b;
-@define-color hacker-green-darker #00220d;
-@define-color hacker-bg           rgba(10, 25, 15, 0.75);
-@define-color hacker-border       rgba(0, 255, 102, 0.3);
+@define-color accent     #e4e4e4;
+@define-color accent-dim  #9e9e9e;
+@define-color fg          #cfcfcf;
+@define-color fg-dim      #8a8a8a;
+@define-color fg-faint    #555555;
+@define-color surface     rgba(30, 30, 30, 0.95);
+@define-color border      #3a3a3a;
+@define-color warn        #c9a66b;
+@define-color crit        #c56b6b;
 
 * {
   font-family: "Iosevka Nerd Font Mono", monospace;
@@ -12,12 +14,11 @@
   min-height: 0;
   border: none;
   border-radius: 0;
-  text-shadow: 0 0 2px rgba(0, 255, 102, 0.3);
 }
 
 window#waybar {
   background: transparent;
-  color: @hacker-green-normal;
+  color: @fg;
 }
 
 /* ── Island base background ──────────────────────────────────────────── */
@@ -34,34 +35,33 @@ window#waybar {
 #battery,
 #clock,
 #custom-power {
-  background: @hacker-bg;
-  border: 1px solid @hacker-border;
-  box-shadow: 0 0 4px rgba(0, 255, 102, 0.1);
+  background: @surface;
+  border: 1px solid @border;
   margin-top: 4px;
   margin-bottom: 4px;
 }
 
 /* ── Single-module islands ───────────────────────────────────────────── */
 #tags {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 6px;
   padding: 0 4px;
 }
 #window {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 0;
   margin-right: 6px;
   padding: 0 12px;
 }
 #network {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 3px;
   padding: 0 14px;
 }
 #custom-power {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 6px;
   margin-right: 0;
   padding: 0 12px;
@@ -70,22 +70,20 @@ window#waybar {
 /* ── Tags ────────────────────────────────────────────────────────────── */
 #tags button {
   padding: 0 4px;
-  color: @hacker-green-dark;
+  color: @fg-faint;
   background: transparent;
   font-size: 13px;
 }
 
 #tags button.occupied {
-  color: @hacker-green-dim;
+  color: @fg-dim;
 }
 #tags button.focused {
-  color: @hacker-green-bright;
-  text-shadow: 0 0 5px @hacker-green-bright;
+  color: @accent;
 }
 #tags button.urgent {
-  color: @hacker-green-bright;
+  color: @crit;
   text-decoration: underline;
-  text-shadow: 0 0 5px @hacker-green-bright;
 }
 
 #tags button:nth-child(n + 6) {
@@ -98,134 +96,129 @@ window#waybar {
 
 /* ── Window title ────────────────────────────────────────────────────── */
 #window {
-  color: @hacker-green-dim;
+  color: @fg-dim;
   font-style: italic;
   font-size: 14px;
 }
 
 /* ── Media island: mpd | cava ────────────────────────────────────────── */
 #mpd {
-  border-radius: 12px 0 0 12px;
+  border-radius: 8px 0 0 8px;
   margin-left: 6px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
   border-right: none;
 }
 #cava {
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 8px 8px 0;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-bright;
+  color: @accent;
   border-left: none;
 }
 
 #mpd.paused {
-  color: @hacker-green-dim;
+  color: @fg-dim;
 }
 #mpd.stopped {
-  color: @hacker-green-dark;
+  color: @fg-faint;
 }
 #mpd.disconnected {
-  color: @hacker-green-dark;
+  color: @fg-faint;
 }
 
 /* ── Network ─────────────────────────────────────────────────────────── */
 #network {
-  color: @hacker-green-normal;
+  color: @fg;
 }
 #network.disconnected {
-  color: @hacker-green-dark;
+  color: @fg-faint;
 }
 
 /* ── System: memory / bluetooth（各独立）────────────────────────────── */
 #memory {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
 }
 #bluetooth {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
 }
 
 #memory.warning {
-  color: @hacker-green-bright;
-  text-shadow: 0 0 5px @hacker-green-bright;
+  color: @warn;
 }
 
 /* ── Audio island: volume | mic（一体）──────────────────────────────── */
 #pulseaudio {
-  border-radius: 12px 0 0 12px;
+  border-radius: 8px 0 0 8px;
   margin-left: 3px;
   margin-right: 0;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
   border-right: none;
 }
 #pulseaudio.microphone {
-  border-radius: 0 12px 12px 0;
+  border-radius: 0 8px 8px 0;
   margin-left: 0;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
   border-left: none;
 }
 
 /* ── Status: nix / battery / clock（各独立）─────────────────────────── */
 #custom-update {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
 }
 #battery {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
 }
 #clock {
-  border-radius: 12px;
+  border-radius: 8px;
   margin-left: 3px;
   margin-right: 3px;
   padding: 0 8px;
-  color: @hacker-green-normal;
+  color: @fg;
 }
 
 #custom-update.has-updates {
-  color: @hacker-green-bright;
-  text-shadow: 0 0 5px @hacker-green-bright;
+  color: @accent-dim;
 }
 #battery.warning {
-  color: @hacker-green-bright;
+  color: @warn;
 }
 #battery.critical {
-  color: @hacker-green-bright;
+  color: @crit;
   font-weight: bold;
-  text-shadow: 0 0 8px @hacker-green-bright;
   animation: blink 1s infinite alternate;
 }
 
 /* ── Power ───────────────────────────────────────────────────────────── */
 #custom-power {
-  color: @hacker-green-normal;
+  color: @fg;
 }
 #custom-power:hover {
-  color: @hacker-green-bright;
-  text-shadow: 0 0 5px @hacker-green-bright;
-  background: rgba(0, 255, 102, 0.15);
+  color: @crit;
+  background: rgba(191, 97, 106, 0.12);
 }
 
 @keyframes blink {
   to {
-    color: @hacker-green-dark;
-    text-shadow: none;
+    color: @fg-faint;
   }
 }
