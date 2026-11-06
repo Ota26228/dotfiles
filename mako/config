@@ -1,7 +1,7 @@
 background-color=#1e1e1e
 text-color=#cfcfcf
 border-color=#3a3a3a
-border-radius=8
+border-radius=0
 border-size=2
 default-timeout=5000
 width=360

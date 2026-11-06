@@ -15,7 +15,7 @@ window {
     background-color: @bg;
     border:           1px;
     border-color:     @border-col;
-    border-radius:    14px;
+    border-radius: 0;
     width:            90%;
     height:           220px;
     location:         center;
@@ -40,7 +40,7 @@ listview {
 element {
     orientation:      vertical;
     padding:          8px;
-    border-radius:    8px;
+    border-radius: 0;
     background-color: transparent;
     spacing:          6px;
     width:            200px;
@@ -54,7 +54,7 @@ element selected {
 
 element-icon {
     size:          113px;
-    border-radius: 4px;
+    border-radius: 0;
 }
 
 element-text {

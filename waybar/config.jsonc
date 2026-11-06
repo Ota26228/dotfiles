@@ -2,11 +2,11 @@
     "layer": "top",
     "position": "top",
     "spacing": 0,
-    "margin-top": 6,
-    "margin-left": 8,
-    "margin-right": 8,
+    "margin-top": 0,
+    "margin-left": 0,
+    "margin-right": 0,
 
-    "modules-left":   ["dwl/tags", "dwl/window", "mpd", "cava"],
+    "modules-left":   ["dwl/tags", "dwl/window", "mpris", "cava"],
     "modules-center": ["network"],
     "modules-right":  ["memory", "bluetooth", "pulseaudio", "pulseaudio#microphone", "custom/update", "battery", "clock", "custom/power"],
 
@@ -34,17 +34,16 @@
         "actions": { "on-click-right": "mode" }
     },
 
-    "mpd": {
-        "format":              "<span font_family='Iosevka Nerd Font Mono' font_size='15pt'>󰐊</span> {artist} - {title} [{elapsedTime:%M:%S}/{totalTime:%M:%S}]",
-        "format-paused":       "<span font_family='Iosevka Nerd Font Mono' font_size='15pt'>󰏤</span> {artist} - {title} [{elapsedTime:%M:%S}/{totalTime:%M:%S}]",
-        "format-stopped":      "<span font_family='Iosevka Nerd Font Mono' font_size='15pt'>󰝚</span>",
-        "format-disconnected": "󰝛",
+    "mpris": {
+        "format":         "<span font_family='Iosevka Nerd Font Mono' font_size='15pt'>{player_icon}</span> {artist} - {title}",
+        "format-paused":  "<span font_family='Iosevka Nerd Font Mono' font_size='15pt'>{status_icon}</span> {artist} - {title}",
+        "player-icons":   { "default": "󰐊", "spotify": "󰓇" },
+        "status-icons":   { "paused": "󰏤", "stopped": "󰝚" },
         "max-length": 60,
-        "on-click":        "mpc toggle",
-        "on-click-right":  "kitty --class float-term -e /home/ota2525/Projects/mustream-tui/target/release/mustream-tui",
-        "on-click-middle": "mpc stop",
-        "on-scroll-up":    "mpc next",
-        "on-scroll-down":  "mpc prev",
+        "on-click":        "playerctl play-pause",
+        "on-click-right":  "spotify",
+        "on-scroll-up":    "playerctl next",
+        "on-scroll-down":  "playerctl previous",
         "tooltip-format":  "{artist}\n{album}\n{title}"
     },
 

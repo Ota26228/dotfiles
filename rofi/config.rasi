@@ -25,7 +25,7 @@ window {
     width: 50%;
     border: 2px;
     border-color: @accent;
-    border-radius: 12px;
+    border-radius: 0;
     padding: 16px;
 }
 
@@ -37,7 +37,7 @@ mainbox {
 inputbar {
     children: [ "prompt", "entry" ];
     padding: 8px;
-    border-radius: 8px;
+    border-radius: 0;
     background-color: @bg-alt;
 }
 
@@ -65,7 +65,7 @@ listview {
 
 element {
     padding: 8px;
-    border-radius: 8px;
+    border-radius: 0;
     children: [ "element-icon", "element-text" ];
 }
 

@@ -24,6 +24,9 @@
     pulse.enable = true;
   };
   security.rtkit.enable = true;
+  # pipewire の x11-bell モジュールが Xwayland に繋ぐのを防ぐ（DISPLAY を空に）。
+  # これで端末ベル(X11)機能は無効化されるが、Xwayland を常駐させない。
+  systemd.user.services.pipewire.environment.DISPLAY = "";
 
   # ── Bluetooth ───────────────────────────────────────────────
   hardware.bluetooth.enable = true;
@@ -43,6 +46,8 @@
   };
   # ZMKキーボードのBLE接続安定化
   boot.extraModprobeConfig = "options bluetooth disable_ertm=1";
+
+  virtualisation.libvirtd.qemu.vhostUserPackages = [ pkgs.virtiofsd ];
 
   # ── 日本語入力（fcitx5-mozc）────────────────────────────────
   i18n.inputMethod = {
@@ -132,10 +137,21 @@
 
   # ── 仮想化 / サービス
   virtualisation.docker.enable = true;
-  virtualisation.libvirtd.enable = true;
+  # dockerd を boot 時に起動せず、docker コマンド使用時にソケット起動（アイドル時のメモリ節約）
+  virtualisation.docker.enableOnBoot = false;
+  virtualisation.libvirtd = {
+    enable = true;
+    # 起動時に前回シャットダウン時点で動作中だったVMを自動復元しない
+    # （autostartを明示したVMのみ起動）。再起動時はサスペンドせず正常停止。
+    onBoot = "ignore";
+    onShutdown = "shutdown";
+  };
   programs.virt-manager.enable = true;
+  # libvirtd.service を boot 起動から外す。libvirtd.socket が有効なので
+  # winboat/virsh 等が接続した時に自動起動する（アイドル時のメモリ節約）。
+  systemd.services.libvirtd.wantedBy = lib.mkForce [ ];
 
-  services.tailscale.enable = true;
+  services.tailscale.enable = false;
   services.flatpak.enable = true;
   services.blueman.enable = true;
 
@@ -151,8 +167,18 @@
   # ── システム最小パッケージ（ユーザーアプリは home.nix）──────
   environment.systemPackages = with pkgs; [ git vim wget ];
 
+  # ── Wayland ネイティブ優先（Xwayland を極力使わない / メモリ・レイテンシ節約）──
+  environment.sessionVariables = {
+    NIXOS_OZONE_WL = "1";            # Electron/Chromium 系（Spotify/VSCode/Slack/vesktop/zoom 等）を Wayland で
+    MOZ_ENABLE_WAYLAND = "1";        # Firefox / zen-browser を Wayland で
+    QT_QPA_PLATFORM = "wayland;xcb"; # Qt は Wayland 優先、失敗時のみ xcb にフォールバック
+  };
+
   # 一度決めたら変えない（このマシンの初期NixOSバージョン）
   system.stateVersion = "26.05";
 
+  # avahi は旧システム(gomi-cam)用だったが解体済みのため無効化（常駐メモリ節約）。
+  services.avahi.enable = false;
+networking.firewall.allowedTCPPorts = [ 8765 ];
 
 }
