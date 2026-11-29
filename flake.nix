@@ -60,6 +60,28 @@
       ];
     };
 
+    nixosConfigurations.t480 = nixpkgs.lib.nixosSystem {
+      inherit system;
+      specialArgs = { inherit inputs; };
+      modules = [
+        disko.nixosModules.disko
+        ./hosts/t480/disko.nix
+        ./hosts/t480/hardware-configuration.nix
+        ./hosts/t480/configuration.nix
+
+        mangowc.nixosModules.mango
+
+        home-manager.nixosModules.home-manager
+        {
+          home-manager.useGlobalPkgs = true;
+          home-manager.useUserPackages = true;
+          home-manager.extraSpecialArgs = { inherit inputs; blupala = blupala-pkg; zen-browser = zen-browser-pkg; };
+          home-manager.sharedModules = [ mangowc.hmModules.mango ];
+          home-manager.users.ota2525 = import ./home/home.nix;
+        }
+      ];
+    };
+
     # ── 開発環境（nix develop ~/dotfiles#rust）──────────────────
     devShells.${system} = {
       rust = pkgs.mkShell {
