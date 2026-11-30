@@ -16,10 +16,12 @@ return {
       vim.lsp.config("ts_ls", {})
       vim.lsp.config("eslint", {})
       vim.lsp.config("pyright", {})
+      vim.lsp.config("dartls", {})
 
       vim.lsp.enable("ts_ls")
       vim.lsp.enable("eslint")
       vim.lsp.enable("pyright")
+      vim.lsp.enable("dartls")
 
       -- 全 LSP に共通のキーマップ
       vim.api.nvim_create_autocmd("LspAttach", {

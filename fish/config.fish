@@ -24,6 +24,10 @@ if status is-interactive
     alias vconfig 'nvim ~/.config/nvim/init.lua'
     alias mustream='MUSTREAM_SERVER="https://mustream-api.aramarama.net" mustream-tui'
 
+    # Claude Code（履歴の再開を短縮）
+    abbr --add cc 'claude --continue'  # カレントdirの直近セッションを即再開
+    abbr --add cr 'claude --resume'    # セッション選択画面を開く
+
     # Starship
     if command -q starship
         starship init fish | source
