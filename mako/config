@@ -1,7 +1,7 @@
-background-color=#05150a
-text-color=#00ff66
-border-color=#00ff66
-border-radius=8
+background-color=#1e1e1e
+text-color=#cfcfcf
+border-color=#3a3a3a
+border-radius=0
 border-size=2
 default-timeout=5000
 width=360
@@ -11,5 +11,5 @@ padding=12
 font=JetBrains Mono Nerd Font 11
 
 [urgency=high]
-border-color=#39ff14
+border-color=#c56b6b
 default-timeout=0

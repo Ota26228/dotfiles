@@ -1,10 +1,10 @@
 * {
-    bg:          #05150acc;
-    bg-selected: #0a2512ee;
-    accent:      #39ff14ff;
-    fg:          #00ff66ff;
-    fg-dim:      #00441bff;
-    border-col:  #00ff6633;
+    bg:          #1e1e1eee;
+    bg-selected: #2e2e2eee;
+    accent:      #cfcfcfff;
+    fg:          #cfcfcfff;
+    fg-dim:      #8a8a8aff;
+    border-col:  #3a3a3aff;
 
     background-color: transparent;
     text-color:       @fg;
@@ -15,7 +15,7 @@ window {
     background-color: @bg;
     border:           1px;
     border-color:     @border-col;
-    border-radius:    14px;
+    border-radius: 0;
     width:            90%;
     height:           220px;
     location:         center;
@@ -40,7 +40,7 @@ listview {
 element {
     orientation:      vertical;
     padding:          8px;
-    border-radius:    8px;
+    border-radius: 0;
     background-color: transparent;
     spacing:          6px;
     width:            200px;
@@ -54,7 +54,7 @@ element selected {
 
 element-icon {
     size:          113px;
-    border-radius: 4px;
+    border-radius: 0;
 }
 
 element-text {

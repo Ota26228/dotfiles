@@ -17,26 +17,26 @@ in
 
   # ── ユーザーアプリ ──────────────────────────────────────────
   home.packages = with pkgs; [
-    airshipper
     # bar / launcher / term / notify
     waybar rofi tofi kitty mako swaylock swaybg waypaper
     # utils
     btop htop brightnessctl grim slurp wl-clipboard
     # editor / files
-    neovim yazi
+    neovim yazi vscode
     # music
     mpd rmpc mpd-mpris
     # TUIs（AUR由来 → nixpkgs）
     impala wiremix s-tui
     # launcher（walker-bin → walker）
     walker
-    # polkit agent（mango autostart で使う場合）
-    kdePackages.polkit-kde-agent-1
+    # polkit agent（GTK製 polkit-gnome。Wayland ネイティブで Xwayland を掴まず軽量）
+    polkit_gnome
     # その他デスクトップ
     xdg-utils wlogout thunar
 
     # ── 自作ツール ──
     blupala
+    quickshell   # QML window switcher (mangosw)
 
     # ── Claude Code ──
     claude-code
@@ -53,6 +53,7 @@ in
     vscode-langservers-extracted  # eslint-lsp
     typescript-language-server
     pyright                       # Python LSP
+    dart                          # Dart / Flutter LSP
     prettier
     # rust-analyzer は rustup が内包するため不要
 
@@ -84,7 +85,7 @@ in
     libreoffice       # office は libreoffice のみ
     typora xournalpp mupdf
     wf-recorder simplescreenrecorder wl-color-picker
-    # winboat は不要（導入しない）
+    winboat
     # blupala は導入しない（決定済み）
   ];
 
@@ -128,11 +129,9 @@ services.udiskie = {
   home.file."Wallpapers".source = link "wallpapers";
 
   # ── サービス（install.sh の systemctl --user を翻訳）────────
-  services.mpd = {
-    enable = true;
-    musicDirectory = "/home/ota2525/Music";   # 必要なら設定
-  };
-  services.mpd-mpris.enable = true;
+  # mpd は廃止（Spotify へ移行）。常駐メモリ節約のため無効化。
+  services.mpd.enable = false;
+  services.mpd-mpris.enable = false;
 
   # ── polkit認証エージェント（mango から systemctl で起動）─────
   # Archの /usr/lib/... 直叩きは NixOS で壊れるため systemd ユーザーサービス化。
@@ -140,7 +139,7 @@ services.udiskie = {
   systemd.user.services.polkit-kde-agent = {
     Unit.Description = "polkit-kde-authentication-agent-1";
     Service = {
-      ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+      ExecStart = "${pkgs.polkit_gnome}/libexec/polkit-gnome-authentication-agent-1";
       Restart = "on-failure";
     };
   };

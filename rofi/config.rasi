@@ -11,11 +11,11 @@ configuration {
 @theme "/dev/null"
 
 * {
-    bg: #05150a;
-    bg-alt: #0a2512;
-    fg: #00ff66;
-    fg-alt: #00aa44;
-    accent: #39ff14;
+    bg: #1e1e1e;
+    bg-alt: #2e2e2e;
+    fg: #cfcfcf;
+    fg-alt: #8a8a8a;
+    accent: #cfcfcf;
 
     background-color: @bg;
     text-color: @fg;
@@ -25,7 +25,7 @@ window {
     width: 50%;
     border: 2px;
     border-color: @accent;
-    border-radius: 12px;
+    border-radius: 0;
     padding: 16px;
 }
 
@@ -37,7 +37,7 @@ mainbox {
 inputbar {
     children: [ "prompt", "entry" ];
     padding: 8px;
-    border-radius: 8px;
+    border-radius: 0;
     background-color: @bg-alt;
 }
 
@@ -65,7 +65,7 @@ listview {
 
 element {
     padding: 8px;
-    border-radius: 8px;
+    border-radius: 0;
     children: [ "element-icon", "element-text" ];
 }
 
