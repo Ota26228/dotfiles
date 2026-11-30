@@ -13,6 +13,9 @@
 
   # ── ネットワーク（現環境と同じ NetworkManager）──────────────
   networking.networkmanager.enable = true;
+  # WiFi 省電力を無効化（iwlwifi の省電力起因のレイテンシ跳ね/取りこぼし対策）。
+  # バッテリー消費は 0.1〜0.5W 程度増えるが、回線安定を優先。
+  networking.networkmanager.wifi.powersave = false;
 
   # ── CPU マイクロコード（Intel）──────────────────────────────
   hardware.cpu.intel.updateMicrocode = true;
