@@ -1,4 +1,4 @@
-{ config, pkgs, lib, inputs, blupala, zen-browser, ... }:
+{ config, pkgs, lib, inputs, blupala, zen-browser, calendar-tui, ... }:
 
 let
   dotfiles = "/home/ota2525/dotfiles";
@@ -36,6 +36,7 @@ in
 
     # ── 自作ツール ──
     blupala
+    calendar-tui   # waybarの時計クリックで起動するカレンダーTUI
     quickshell   # QML window switcher (mangosw)
 
     # ── Claude Code ──

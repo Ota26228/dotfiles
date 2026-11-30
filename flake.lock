@@ -20,6 +20,26 @@
         "type": "github"
       }
     },
+    "calendar-tui": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796025213,
+        "narHash": "sha256-QZfYn9UaPxDlipHUci5puKXs0qfBbJCndwA0xEHcobE=",
+        "ref": "refs/heads/main",
+        "rev": "ba9dc1633e0e4c918c56564820f9c96c752143db",
+        "revCount": 3,
+        "type": "git",
+        "url": "https://github.com/Ota26228/calendar-tui"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://github.com/Ota26228/calendar-tui"
+      }
+    },
     "disko": {
       "inputs": {
         "nixpkgs": [
@@ -155,6 +175,7 @@
     "root": {
       "inputs": {
         "blupala": "blupala",
+        "calendar-tui": "calendar-tui",
         "disko": "disko",
         "home-manager": "home-manager",
         "mangowc": "mangowc",

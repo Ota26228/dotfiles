@@ -28,14 +28,21 @@
       url = "github:0xc000022070/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # 自作カレンダーTUI（github: のtarball取得が不安定なため git+https で参照）
+    calendar-tui = {
+      url = "git+https://github.com/Ota26228/calendar-tui";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, disko, mangowc, blupala, zen-browser, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, disko, mangowc, blupala, zen-browser, calendar-tui, ... }@inputs:
   let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
     blupala-pkg = blupala.packages.${system}.default;
     zen-browser-pkg = zen-browser.packages.${system}.default;
+    calendar-tui-pkg = calendar-tui.packages.${system}.default;
   in
   {
     nixosConfigurations.otto = nixpkgs.lib.nixosSystem {
@@ -53,7 +60,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; blupala = blupala-pkg; zen-browser = zen-browser-pkg; };
+          home-manager.extraSpecialArgs = { inherit inputs; blupala = blupala-pkg; zen-browser = zen-browser-pkg; calendar-tui = calendar-tui-pkg; };
           home-manager.sharedModules = [ mangowc.hmModules.mango ];
           home-manager.users.ota2525 = import ./home/home.nix;
         }
@@ -75,7 +82,7 @@
         {
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
-          home-manager.extraSpecialArgs = { inherit inputs; blupala = blupala-pkg; zen-browser = zen-browser-pkg; };
+          home-manager.extraSpecialArgs = { inherit inputs; blupala = blupala-pkg; zen-browser = zen-browser-pkg; calendar-tui = calendar-tui-pkg; };
           home-manager.sharedModules = [ mangowc.hmModules.mango ];
           home-manager.users.ota2525 = import ./home/home.nix;
         }
